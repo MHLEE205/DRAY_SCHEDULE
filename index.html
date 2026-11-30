@@ -680,8 +680,8 @@ async function startTool(){
 LEENAI.init({
   sys:     'B-05',
   name:    'DRAYスケジュール管理',
-  version: '6.2',
-  date:    '2026-10-15',
+  version: '6.3',
+  date:    '2026-12-01',
   desc:    'ドレースケジュールの月間管理・COMPASS連携',
   onReady: startTool,
 });
@@ -2248,7 +2248,7 @@ function openSchedModal(ds, dateObj, addMode = false){
       <label class="form-label">到着時間</label>
       <select class="form-select" id="fTime">
         <option value="フリー">フリー</option>
-        ${Array.from({length:18}, (_,i)=>i+4).flatMap(h=>['00','30'].map(m=>`<option value="${String(h).padStart(2,'0')}:${m}"${h===8&&m==='00'?' selected':''}>${String(h).padStart(2,'0')}:${m}</option>`)).join('')}
+        ${['03:00','03:30','06:45', ...Array.from({length:18}, (_,i)=>i+4).flatMap(h=>['00','30'].map(m=>`${String(h).padStart(2,'0')}:${m}`))].sort().map(t=>`<option value="${t}"${t==='08:00'?' selected':''}>${t}</option>`).join('')}
       </select>
     </div>
   </div>
